@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MICHA — Glow Beyond Skin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  /* ── notify button states ── */
+  #notifyBtn:disabled { cursor: not-allowed; }
+  .notify-success { border-color: rgba(122,158,126,0.5) !important; }
+</style>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream:    #FAF7F2;
+  --ivory:    #F3EDE3;
+  --white:    #FFFDF9;
+  --dark:     #1A1612;
+  --gold:     #C9A96E;
+  --gold-lt:  #E8D4A8;
+  --gold-dk:  #9E7840;
+  --mid:      #6B5B47;
+  --muted:    #A89880;
+  --border:   rgba(201,169,110,0.18);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Cursor ── */
+.cur  { position:fixed; width:7px; height:7px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+.cur-r{ position:fixed; width:28px; height:28px; border:1px solid var(--gold); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .13s ease,top .13s ease; opacity:.45; }
+
+/* ── Animations ── */
+@keyframes riseIn { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(.65)} }
+
+/* ── Scroll Reveal ── */
+.reveal { opacity:0; transform:translateY(36px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero {
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(700px,90vw); height: min(700px,90vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,110,.07) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: min(240px,58vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  animation: riseIn 1.6s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero-rule {
+  width: 44px; height: 1px;
+  background: var(--gold);
+  margin: 2.4rem auto;
+  opacity: .5;
+  animation: riseIn 1.6s .2s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  color: var(--dark);
+  line-height: 1.25;
+  letter-spacing: .01em;
+  animation: riseIn 1.6s .32s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-headline em { color: var(--gold-dk); font-style: italic; }
+
+.hero-sub {
+  margin-top: 1.2rem;
+  font-weight: 200;
+  font-size: .7rem;
+  letter-spacing: .48em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: riseIn 1.6s .46s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.4rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction:column; align-items:center; gap:.5rem;
+  animation: riseIn 1.8s 1s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-scroll span { font-size:.58rem; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); font-weight:200; }
+.scroll-line { width:1px; height:46px; background:linear-gradient(to bottom,var(--gold),transparent); animation:scrollPulse 2.2s ease-in-out infinite; }
+
+/* ════════════════════════════════
+   INTRO
+════════════════════════════════ */
+.intro {
+  padding: 9rem 2rem;
+  text-align: center;
+  background: var(--white);
+}
+.section-eyebrow {
+  display: block;
+  font-weight: 200;
+  font-size: .62rem;
+  letter-spacing: .52em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+}
+.intro h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.9rem,3.8vw,3.2rem);
+  line-height: 1.3;
+  color: var(--dark);
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  letter-spacing: -.01em;
+}
+.intro h2 em { font-style:italic; color:var(--gold-dk); }
+.intro p {
+  font-weight: 300;
+  font-size: .88rem;
+  line-height: 2;
+  color: var(--mid);
+  max-width: 520px;
+  margin: 0 auto;
+  letter-spacing: .025em;
+}
+
+/* ════════════════════════════════
+   PHOTO STRIP
+════════════════════════════════ */
+.strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 520px;
+  overflow: hidden;
+}
+.strip-cell { overflow:hidden; position:relative; }
+.strip-cell img {
+  width:100%; height:100%;
+  object-fit:cover; object-position:center;
+  filter:saturate(.85);
+  transition:transform .8s cubic-bezier(.16,1,.3,1), filter .5s;
+}
+.strip-cell:hover img { transform:scale(1.05); filter:saturate(1.05); }
+.strip-cell::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(20,15,10,.22));
+  pointer-events:none;
+}
+
+/* ════════════════════════════════
+   STORY
+════════════════════════════════ */
+.story {
+  padding: 9rem 2rem;
+  background: var(--ivory);
+}
+.story-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.story-text h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(1.8rem,3vw,2.8rem);
+  line-height: 1.25;
+  margin-bottom: 2rem;
+  color: var(--dark);
+}
+.story-text p {
+  font-weight: 300;
+  font-size: .87rem;
+  line-height: 2.05;
+  color: var(--mid);
+  margin-bottom: 1.2rem;
+  letter-spacing: .02em;
+}
+.story-img-wrap { position:relative; }
+.story-img-wrap::before {
+  content:'';
+  position:absolute;
+  top:-18px; right:-18px;
+  width:160px; height:160px;
+  border:1px solid rgba(201,169,110,.3);
+  pointer-events:none;
+}
+.story-img-wrap img {
+  width:100%; height:520px;
+  object-fit:cover; object-position:center;
+  display:block;
+  position:relative; z-index:1;
+  filter:saturate(.9);
+}
+
+/* ════════════════════════════════
+   PILLARS
+════════════════════════════════ */
+.pillars {
+  padding: 9rem 2rem;
+  background: var(--white);
+  text-align: center;
+}
+.pillars > h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem,3.5vw,2.8rem);
+  color: var(--dark);
+  margin-bottom: 4.5rem;
+  letter-spacing: -.01em;
+}
+.pillars-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+.pillar {
+  padding: 3rem 2.2rem;
+  border-right: 1px solid var(--border);
+  transition: background .4s;
+}
+.pillar:last-child { border-right: none; }
+.pillar:hover { background: var(--ivory); }
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 3.2rem;
+  color: var(--gold-lt);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  opacity: .7;
+}
+.pillar h4 {
+  font-weight: 400;
+  font-size: .75rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+.pillar p {
+  font-weight: 300;
+  font-size: .82rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+/* ════════════════════════════════
+   PRODUCTS DARK
+════════════════════════════════ */
+.products {
+  background: var(--dark);
+  padding: 9rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.products::before {
+  content:'';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:500px; height:500px;
+  background:radial-gradient(circle,rgba(201,169,110,.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.products .section-eyebrow { color: var(--gold); }
+.products h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem,4vw,3.2rem);
+  color: #fff;
+  margin-bottom: 3.5rem;
+}
+.products h2 span { font-style:normal; color:var(--gold-lt); }
+.product-img {
+  max-width: 860px;
+  margin: 0 auto 3.5rem;
+}
+.product-img img {
+  width:100%; height:auto;
+  object-fit:cover;
+  border:1px solid rgba(201,169,110,.1);
+  display:block;
+}
+.product-caps {
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+}
+.p-cap {
+  font-weight: 200;
+  font-size: .64rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+}
+.p-cap span {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:.95rem;
+  letter-spacing:.05em;
+  text-transform:none;
+  color:var(--gold-lt);
+  margin-top:.3rem;
+}
+
+/* ════════════════════════════════
+   COMING SOON
+════════════════════════════════ */
+.coming {
+  padding: 11rem 2rem;
+  background: var(--ivory);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.coming::before {
+  content: 'MICHA';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:28vw; font-weight:300;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(201,169,110,.06);
+  white-space:nowrap; pointer-events:none; z-index:0;
+}
+.coming-inner { position:relative; z-index:1; }
+.coming h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 1;
+  color: var(--dark);
+  letter-spacing: -.025em;
+}
+.coming h2 em {
+  display:block;
+  font-style:italic;
+  color:var(--gold-dk);
+  font-size:.65em;
+}
+.coming-rule {
+  width: 70px; height: 1px;
+  background: linear-gradient(to right,transparent,var(--gold),transparent);
+  margin: 2.8rem auto;
+}
+.coming p {
+  font-weight: 300;
+  font-size: .87rem;
+  line-height: 2;
+  color: var(--mid);
+  max-width: 460px;
+  margin: 0 auto 3.5rem;
+  letter-spacing: .025em;
+}
+
+/* Notify form */
+.notify {
+  display: flex;
+  max-width: 400px;
+  margin: 0 auto 1.2rem;
+  border: 1px solid rgba(201,169,110,.4);
+  background: var(--white);
+}
+.notify input {
+  flex:1; border:none; background:transparent;
+  padding:.95rem 1.4rem;
+  font-family:'Jost',sans-serif; font-weight:300;
+  font-size:.78rem; letter-spacing:.04em;
+  color:var(--dark); outline:none;
+}
+.notify input::placeholder { color:var(--muted); font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; }
+.notify button {
+  border:none; background:var(--gold);
+  color:var(--white); padding:.95rem 1.6rem;
+  font-family:'Jost',sans-serif; font-weight:300;
+  font-size:.63rem; letter-spacing:.3em; text-transform:uppercase;
+  cursor:pointer; transition:background .3s;
+  white-space: nowrap;
+}
+.notify button:hover { background:var(--gold-dk); }
+.notify-note {
+  font-weight:200; font-size:.6rem;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ════════════════════════════════
+   MANIFESTO
+════════════════════════════════ */
+.manifesto {
+  background: var(--dark);
+  padding: 10rem 2rem;
+  text-align: center;
+}
+.manifesto-inner { max-width:720px; margin:0 auto; }
+.manifesto q {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300; font-style:italic;
+  font-size:clamp(1.8rem,3.5vw,2.9rem);
+  line-height:1.5; color:#fff;
+  quotes:none; margin-bottom:2rem;
+}
+.manifesto q strong { font-style:normal; color:var(--gold-lt); }
+.manifesto-attr {
+  font-weight:200; font-size:.62rem;
+  letter-spacing:.42em; text-transform:uppercase;
+  color:rgba(255,255,255,.3);
+}
+
+/* ════════════════════════════════
+   SOCIAL BAR
+════════════════════════════════ */
+.social-bar {
+  padding: 3rem 2rem;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.social-bar p {
+  font-weight:200; font-size:.62rem;
+  letter-spacing:.48em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1.4rem;
+}
+.social-links { display:flex; justify-content:center; gap:2.5rem; flex-wrap:wrap; }
+.social-links a {
+  font-weight:300; font-size:.68rem;
+  letter-spacing:.28em; text-transform:uppercase;
+  color:var(--mid); text-decoration:none;
+  transition:color .3s;
+}
+.social-links a:hover { color:var(--gold); }
+
+/* copyright */
+.copy {
+  padding:1.5rem 2rem;
+  background:var(--white);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.copy p {
+  font-weight:200; font-size:.58rem;
+  letter-spacing:.28em; text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ── Toast ── */
+.toast {
+  position:fixed; bottom:2rem; left:50%;
+  transform:translateX(-50%) translateY(18px);
+  background:var(--dark); color:var(--gold-lt);
+  padding:.9rem 2rem; font-size:.65rem;
+  letter-spacing:.28em; text-transform:uppercase; font-weight:300;
+  opacity:0; transition:all .4s; pointer-events:none; z-index:999;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:768px){
+  .strip { grid-template-columns:1fr; height:auto; }
+  .strip-cell { height:280px; }
+  .story-inner { grid-template-columns:1fr; gap:3rem; }
+  .story-img-wrap::before { display:none; }
+  .story-img-wrap img { height:320px; }
+  .pillars-grid { grid-template-columns:1fr 1fr; }
+  .pillar { border-right:none; border-bottom:1px solid var(--border); }
+  .pillar:nth-child(odd) { border-right:1px solid var(--border); }
+  .pillar:last-child, .pillar:nth-last-child(2):nth-child(odd) { border-bottom:none; }
+  .notify { flex-direction:column; }
+  .product-caps { gap:1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cur"  id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section class="hero">
+  <img class="hero-logo" src="images/logo.jpeg" alt="MICHA">
+
+  <div class="hero-rule"></div>
+
+  <h1 class="hero-headline">
+    Glow <em>Beyond Skin</em>
+  </h1>
+  <p class="hero-sub">Korean Beauty · Est. 2025</p>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     INTRO
+════════════════════════════════ -->
+<section class="intro">
+  <span class="section-eyebrow reveal">Our Philosophy</span>
+  <h2 class="reveal">
+    Skincare is not a routine —<br>
+    <em>it's a ritual.</em>
+  </h2>
+  <p class="reveal">
+    MICHA was born from a single belief: that every skin tells a story.
+    Through the ancient wisdom of Korean beauty and the precision of modern science,
+    we formulate rituals that honour your skin's unique language.
+  </p>
+</section>
+
+
+<!-- ════════════════════════════════
+     PHOTO STRIP
+════════════════════════════════ -->
+<div class="strip">
+  <div class="strip-cell reveal">
+    <img src="images/model.jpeg" alt="">
+  </div>
+  <div class="strip-cell reveal" style="transition-delay:.12s">
+    <img src="images/models.png" alt="">
+  </div>
+  <div class="strip-cell reveal" style="transition-delay:.12s">
+    <img src="images/model2.jpeg" alt="">
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     STORY
+════════════════════════════════ -->
+<section class="story">
+  <div class="story-inner">
+    <div class="story-text reveal">
+      <span class="section-eyebrow">Our Story</span>
+      <h2>Born from the Heart of<br>Korean Beauty Culture</h2>
+      <p>
+        For centuries, Korean women have revered the art of skincare — not as vanity,
+        but as a form of self-respect and mindful living. MICHA carries this philosophy
+        into every bottle, every formula, every drop.
+      </p>
+      <p>
+        We drew from the finest Korean botanical traditions — green tea from Jeju,
+        fermented rice water, ginseng root, and ceramide-rich plant extracts —
+        and fused them with modern dermatology to create something genuinely transformative.
+      </p>
+      <p>
+        The name <em>Micha</em> reflects a quiet strength — a beauty that doesn't
+        demand attention, but cannot be ignored.
+      </p>
+    </div>
+    <div class="story-img-wrap reveal" style="transition-delay:.18s">
+      <img src="images/silk.jpeg" alt="MICHA brand story">
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     PILLARS
+════════════════════════════════ -->
+<section class="pillars">
+  <span class="section-eyebrow reveal">The Science Behind the Glow</span>
+  <h2 class="reveal">Korean Technology.<br>Indian Skin. One Truth.</h2>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <h4>Melanin-Smart Actives</h4>
+      <p>Indian skin carries higher melanin density — a natural shield, not a flaw. MICHA harnesses Korean <em>niacinamide fermentation technology</em> to regulate melanin transfer at the cellular level, visibly fading post-acne marks, sun patches, and uneven tone without disrupting your skin's natural depth.</p>
+    </div>
+    <div class="pillar reveal" style="transition-delay:.14s">
+      <div class="pillar-num">02</div>
+      <h4>Humidity-Proof Hydration</h4>
+      <p>India's tropical climate breaks most moisturisers. We use <em>Jeju volcanic water + triple-weight hyaluronic acid</em> — a Korean breakthrough that locks moisture in humid conditions without clogging pores. Your skin stays plump in Mumbai monsoons and Delhi winters alike.</p>
+    </div>
+    <div class="pillar reveal" style="transition-delay:.28s">
+      <div class="pillar-num">03</div>
+      <h4>Pollution Shield Complex</h4>
+      <p>City air in India carries PM2.5 particles that accelerate skin ageing 30% faster. MICHA's <em>Korean Centella Asiatica + Turmeric BioShield</em> forms an invisible barrier — neutralising free radicals, calming inflammation, and repairing the daily damage of urban living before it becomes permanent.</p>
+    </div>
+    <div class="pillar reveal" style="transition-delay:.42s">
+      <div class="pillar-num">04</div>
+      <h4>Fermented Radiance</h4>
+      <p>Korea's most revered beauty secret — <em>fermented rice water and red ginseng</em> — amplifies ingredient absorption by up to 4× compared to standard formulas. Combined with Indian saffron and bakuchiol, this ancient biotech delivers a luminosity that foundations can only imitate.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     PRODUCTS  (dark section)
+════════════════════════════════ -->
+<section class="products">
+  <span class="section-eyebrow reveal">The Collection</span>
+  <h2 class="reveal"><span>A Complete</span> Skincare Universe</h2>
+
+  <div class="product-img reveal" style="transition-delay:.15s">
+    <img src="images/all_products.jpeg" alt="MICHA Collection">
+  </div>
+
+  <div class="product-caps reveal">
+    <div class="p-cap">Essence <span>Glow Serum</span></div>
+    <div class="p-cap">Treatment <span>Deep Moisture Cream</span></div>
+    <div class="p-cap">Ritual <span>Cleansing Foam</span></div>
+    <div class="p-cap">Repair <span>Eye Serum</span></div>
+    <div class="p-cap">Mist <span>Hydra Toner</span></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     COMING SOON
+════════════════════════════════ -->
+<section class="coming">
+  <div class="coming-inner">
+    <span class="section-eyebrow reveal">The Launch</span>
+
+    <h2 class="reveal" style="transition-delay:.1s">
+      Coming
+      <em>Soon</em>
+    </h2>
+
+    <div class="coming-rule reveal" style="transition-delay:.18s"></div>
+
+    <p class="reveal" style="transition-delay:.22s">
+      We are putting the final touch on something extraordinary.
+      Be the first to experience MICHA when we open our doors.
+    </p>
+
+    <div class="notify reveal" style="transition-delay:.32s" id="notifyForm">
+      <input type="email" id="emailIn" placeholder="Your email address" autocomplete="email">
+      <button id="notifyBtn" onclick="notifyMe()">Notify Me</button>
+    </div>
+    <p class="notify-note reveal" style="transition-delay:.38s">No spam. Ever. ✦</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     MANIFESTO
+════════════════════════════════ -->
+<section class="manifesto">
+  <div class="manifesto-inner reveal">
+    <q>Skin is living. It breathes, it responds, it remembers.
+       <strong>MICHA is the language it deserves.</strong></q>
+    <p class="manifesto-attr">— The MICHA Promise</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════
+     SOCIAL BAR
+════════════════════════════════ -->
+<div class="social-bar reveal">
+  <p>Follow our journey</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/micha.care" target="_blank" >Instagram</a>
+    <a href="https://www.pinterest.com/michacare" target="_blank" >Pinterest</a>
+    <a href="https://www.youtube.com/@michakoreanskincare" target="_blank" >YouTube</a>
+    <a href="https://www.linkedin.com/in/micha-care-44ba563b5/" target="_blank" >LinkedIn</a>
+  </div>
+</div>
+
+<div class="copy">
+  <p>© 2026 MICHA Cosmetic Korean · All rights reserved · Glow Beyond Skin</p>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">You're on the list. We'll be in touch ✦</div>
+
+
+<script>
+// ── Cursor
+const cur  = document.getElementById('cur');
+const curR = document.getElementById('curR');
+document.addEventListener('mousemove', e => {
+  cur.style.left  = e.clientX + 'px';
+  cur.style.top   = e.clientY + 'px';
+  curR.style.left = e.clientX + 'px';
+  curR.style.top  = e.clientY + 'px';
+});
+
+// ── Scroll Reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.11 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ── Notify Me (no API — local feedback only)
+function notifyMe() {
+  const input  = document.getElementById('emailIn');
+  const btn    = document.getElementById('notifyBtn');
+  const toast  = document.getElementById('toast');
+  const notify = input.closest('.notify');
+  const email  = input.value.trim();
+
+  // Basic validation
+  if (!email || !email.includes('@') || !email.includes('.')) {
+    input.style.outline = '1px solid #b33';
+    input.focus();
+    return;
+  }
+  input.style.outline = '';
+
+  // Success state
+  input.value          = '';
+  btn.textContent      = '✦ Done';
+  btn.style.background = '#7a9e7e';
+  btn.disabled         = true;
+  notify.classList.add('notify-success');
+
+  toast.textContent = "You're on the list. We'll be in touch ✦";
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    btn.textContent      = 'Notify Me';
+    btn.style.background = '';
+    btn.disabled         = false;
+    notify.classList.remove('notify-success');
+  }, 4500);
+}
+</script>
+
+</body>
+</html>
